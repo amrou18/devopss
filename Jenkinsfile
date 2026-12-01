@@ -41,8 +41,8 @@ pipeline {
         stage('Docker Build') {
             steps {
                 script {
-                    sh "docker build -t ${DOCKER_HUB_USER}/${IMAGE_NAME}:${IMAGE_TAG} ."
-                    sh "docker build -t ${DOCKER_HUB_USER}/${IMAGE_NAME}:latest ."
+                    sh "docker build -t ${DOCKER_HUB_USER}/${IMAGE_NAME       = 'devops-pipeline'
+                    sh "docker build -t ${DOCKER_HUB_USER}/${IMAGE_NAME       = 'devops-pipeline'
                 }
             }
         }
@@ -52,8 +52,8 @@ pipeline {
                 script {
                     withCredentials([usernamePassword(credentialsId: "${DOCKER_CREDS_ID}", passwordVariable: 'DOCKER_PASS', usernameVariable: 'DOCKER_USER')]) {
                         sh "echo \$DOCKER_PASS | docker login -u \$DOCKER_USER --password-stdin"
-                        sh "docker push ${DOCKER_HUB_USER}/${IMAGE_NAME}:${IMAGE_TAG}"
-                        sh "docker push ${DOCKER_HUB_USER}/${IMAGE_NAME}:latest"
+                        sh "docker push ${DOCKER_HUB_USER}/${IMAGE_NAME       = 'devops-pipeline'
+                        sh "docker push ${DOCKER_HUB_USER}/${IMAGE_NAME       = 'devops-pipeline'
                     }
                 }
             }
