@@ -42,6 +42,7 @@ pipeline {
         stage('Quality Gate') {
             steps {
                 timeout(time: 5, unit: 'MINUTES') {
+                    sleep(time: 10, unit: 'SECONDS')
                     waitForQualityGate abortPipeline: true
                 }
             }
