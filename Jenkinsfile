@@ -54,5 +54,28 @@ pipeline {
                 }
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t amrou18/devops-pipeline:${BUILD_NUMBER} .'
+                sh 'docker tag amrou18/devops-pipeline:${BUILD_NUMBER} amrou18/devops-pipeline:latest'
+            }
+        }
+
+        stage('Docker Push') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub-credentials', usernameVariable: 'USER', passwordVariable: 'PASS')]) {
+                    sh 'echo $PASS | docker login -u $USER --password-stdin'
+                    sh 'docker push amrou18/devops-pipeline:${BUILD_NUMBER}'
+                    sh 'docker push amrou18/devops-pipeline:latest'
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            sh 'docker logout'
+        }
     }
 }
